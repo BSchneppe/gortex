@@ -1,0 +1,24 @@
+{
+  "go_version": "1.27.3",
+  "repository": "https://github.com/zzet/gortex.git",
+  "arms": {
+    "baseline": {
+      "commit": "cda4e7b4474940f4d987a83c817234f03c2fd4a5",
+      "tree": "f52db41c58c42644a4c92e5eb70f53f642a0d883",
+      "archive_files": 8520,
+      "archive_content_digest": "8db84725099b3ccca55a8a1f436ed3e9c7f78ba5b576f1b1dfeebef0d2d46358"
+    },
+    "candidate": {
+      "commit": "25e5d6694f2b93d3f58aa8ae64d3ab34a9736f47",
+      "tree": "8a0998e8a7eb3d2250ce4dcaabc999cd7250c33c",
+      "archive_files": 8546,
+      "archive_content_digest": "bcc125d5a4ecba7595c8d8062d6844414ea999f2c81bba9db275c41131fdff94"
+    }
+  },
+  "sources": {
+    "timing.go": "f16512f4a4403973e189518d9623eb001e8316b04035ced749b71e8b3d17c84b",
+    "diagnostic_darwin.go": "bd3e021b81a8334e71dd31340ef2515eb035e52ca726d8dcdbe4b0994db05dea",
+    "terminal-meter.c": "4651d1137827f4603db9d55158523f7a25795a3f873be1c7687d1448ea404f9c"
+  },
+  "scope": "Compile/help/tiny private empty-store selfchecks only; no corpus or benchmark"
+}

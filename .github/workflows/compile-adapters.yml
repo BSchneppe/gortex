@@ -1,0 +1,71 @@
+name: One-shot public arm64 adapter compile
+on:
+  push:
+    branches:
+      - tmp-1720-arm64-adapters-25e5-one-shot
+permissions:
+  contents: read
+jobs:
+  compile:
+    if: github.repository == 'BSchneppe/gortex'
+    runs-on: macos-15
+    timeout-minutes: 28
+    env:
+      CGO_ENABLED: '1'
+      CC: clang
+      CXX: clang++
+      CGO_CFLAGS: '-O2 -g -fno-strict-aliasing'
+      CGO_CXXFLAGS: '-O2 -g -fno-strict-aliasing'
+      GOTOOLCHAIN: local
+      GOMAXPROCS: '2'
+      GOFLAGS: '-p=2'
+
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Require native arm64
+        run: test "$(uname -s)" = Darwin && test "$(uname -m)" = arm64
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version: '1.27.3'
+          architecture: arm64
+          cache: false
+          check-latest: false
+      - name: Compile exact public pins and tiny selfchecks only
+        run: |
+          export GOCACHE="$RUNNER_TEMP/adapter-go-cache"
+          export GOMODCACHE="$RUNNER_TEMP/adapter-go-modules"
+          export GOTMPDIR="$RUNNER_TEMP/adapter-go-tmp"
+          mkdir -p "$GOCACHE" "$GOMODCACHE" "$GOTMPDIR"
+          python3 build.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: public-darwin-arm64-adapters-25e5
+          retention-days: 3
+          if-no-files-found: error
+          compression-level: 0
+          path: |
+            artifact/baseline-timing
+            artifact/baseline-diagnostic
+            artifact/candidate-timing
+            artifact/candidate-diagnostic
+            artifact/terminal-meter
+            artifact/baseline-timing-help.txt
+            artifact/baseline-diagnostic-help.txt
+            artifact/candidate-timing-help.txt
+            artifact/candidate-diagnostic-help.txt
+            artifact/baseline-timing-build-info.txt
+            artifact/baseline-diagnostic-build-info.txt
+            artifact/candidate-timing-build-info.txt
+            artifact/candidate-diagnostic-build-info.txt
+            artifact/baseline-selfcheck.json
+            artifact/candidate-selfcheck.json
+            artifact/provenance.json
+            artifact/timing.go
+            artifact/diagnostic_darwin.go
+            artifact/terminal-meter.c
+            artifact/manifest.json
+            artifact/build.py
+            artifact/SHA256SUMS
